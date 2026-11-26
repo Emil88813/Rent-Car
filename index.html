@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es-DO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel general | Rent Car Factory</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="marca" href="#panel">Rent Car <em>Factory</em></a>
+    <nav aria-label="Menú principal">
+      <a class="activo" href="#panel" aria-current="page">Panel general</a>
+      <a href="#reservas">Reservas</a>
+      <a href="#flota">Flota</a>
+      <a href="#agenda">Entregas y devoluciones</a>
+      <a href="#finanzas">Finanzas</a>
+      <a href="#alertas">Mantenimiento y limpieza</a>
+    </nav>
+    <small>Santiago · República Dominicana</small>
+  </aside>
+  <div class="contenido">
+    <header class="barra">
+      <label class="buscar">Buscar <input type="search" list="modelos" placeholder="Consultar modelos de ejemplo"></label>
+      <datalist id="modelos"><option value="Honda CR-V"></option><option value="Toyota 4Runner"></option><option value="Kia Sportage"></option></datalist>
+      <div><a href="#alertas">Alertas (2)</a> <b class="avatar">RF</b> Recepción</div>
+    </header>
+    <main id="panel">
+      <header class="fila">
+        <div><h1>Panel general</h1><time datetime="2026-11-26">Jueves, 26 de noviembre de 2026</time></div>
+        <button popovertarget="nueva">＋ Nueva reserva</button>
+      </header>
+      <section class="banner">
+        <h2>Todo listo para un buen viaje</h2>
+        <p>3 entregas y 2 devoluciones programadas para hoy.</p>
+      </section>
+      <nav class="cuatro accesos" aria-label="Accesos rápidos">
+        <button popovertarget="nueva">＋ Reservar</button>
+        <a href="#entrega">↗ Entregar</a>
+        <a href="#devolucion">↙ Devolver</a>
+        <a href="#finanzas">▤ Facturar</a>
+      </nav>
+      <section class="cuatro" aria-label="Indicadores del día">
+        <article>Vehículos disponibles<strong>12</strong></article>
+        <article>Alquileres activos<strong>8</strong></article>
+        <article>Reservas de hoy<strong>5</strong></article>
+        <article>Ingresos del día<strong>RD$38,500</strong></article>
+      </section>
+      <div class="detalle">
+        <section class="tarjeta" id="reservas">
+          <h2>Reservas recientes</h2>
+          <div class="tabla"><table>
+            <thead><tr><th>Cliente</th><th>Vehículo</th><th>Retiro</th><th>Estado</th></tr></thead>
+            <tbody>
+              <tr><td>Ana Rodríguez</td><td>Honda CR-V</td><td>09:00</td><td><span class="verde">Confirmada</span></td></tr>
+              <tr><td>Carlos Méndez</td><td>Toyota 4Runner</td><td>11:30</td><td><span class="ambar">Pendiente</span></td></tr>
+              <tr><td>Laura Pérez</td><td>Kia Sportage</td><td>14:00</td><td><span class="verde">Confirmada</span></td></tr>
+            </tbody>
+          </table></div>
+        </section>
+        <section class="tarjeta" id="flota"><h2>Estado de flota</h2>
+          <p>24 vehículos en total</p><div class="distribucion" aria-hidden="true"></div>
+          <dl><dt>Disponibles</dt><dd>12</dd><dt>Alquilados</dt><dd>8</dd><dt>En limpieza</dt><dd>3</dd><dt>Bloqueados</dt><dd>1</dd></dl>
+        </section>
+        <section class="tarjeta" id="agenda"><h2>Agenda de hoy</h2>
+          <p id="entrega"><b>09:00 · Entrega</b><br>Honda CR-V · Oficina de Santiago</p>
+          <p id="devolucion"><b>10:30 · Devolución</b><br>Kia Sportage · Oficina de Santiago</p>
+        </section>
+        <section class="tarjeta" id="alertas"><h2>Alertas</h2>
+          <p><span class="ambar">Pendiente</span> Pago inicial de la 4Runner.</p>
+          <p><span class="rojo">Bloqueado</span> Un vehículo en mantenimiento.</p>
+        </section>
+        <section class="tarjeta" id="finanzas"><h2>Facturación</h2>
+          <details><summary>Ver ejemplo de factura</summary><p>Honda CR-V · 2 días × US$65</p><b>Total del alquiler: US$130</b></details>
+        </section>
+      </div>
+    </main>
+  </div>
+  <section id="nueva" popover aria-labelledby="titulo-reserva">
+    <div class="fila"><h2 id="titulo-reserva">Nueva reserva</h2><button popovertarget="nueva" popovertargetaction="hide" aria-label="Cerrar">×</button></div>
+    <p>Formulario de práctica. Los datos solo se muestran en esta pantalla.</p>
+    <label>Cliente<input placeholder="Nombre del cliente"></label>
+    <label>Vehículo<select><option>Honda CR-V</option><option>Toyota 4Runner</option><option>Kia Sportage</option></select></label>
+    <label>Retiro<input type="date"></label><label>Devolución<input type="date"></label>
+  </section>
+</body>
+</html>
