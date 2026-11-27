@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es-DO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Operaciones | Rent Car Factory</title>
+  <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="operaciones.css">
+  <script src="operaciones.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="marca" href="index.html">Rent Car <em>Factory</em></a>
+    <nav aria-label="Menú principal">
+      <a href="index.html">Panel general</a>
+      <a href="#devoluciones">Entregas y devoluciones</a>
+      <a href="#mantenimiento">Mantenimiento y limpieza</a>
+    </nav>
+    <small>Santiago · República Dominicana</small>
+  </aside>
+  <div class="contenido">
+    <header class="barra"><b>Operaciones de flota</b><span>Sede Santiago · Recepción</span></header>
+    <main>
+      <p class="demo">Práctica local con vehículos de ejemplo</p>
+      <div id="avisos" role="status" aria-live="polite"></div>
+      <section id="devoluciones">
+        <h1>Devoluciones</h1>
+        <form id="inspeccion" class="tarjeta">
+          <h2>Revisión de entrada</h2>
+          <label>Alquiler en curso<select id="alquiler" required></select></label>
+          <p id="salida"></p>
+          <div class="campos">
+            <label>Kilometraje de entrada<input id="km" type="number" step="1" required></label>
+            <label>Combustible al volver<select id="combustible"></select></label>
+          </div>
+          <label>Resultado de la revisión<select id="resultado">
+            <option value="normal">Sin incidencia</option>
+            <option value="anotada">Incidencia registrada · sin intervención</option>
+            <option value="correctivo">Requiere mantenimiento correctivo</option>
+          </select></label>
+          <label id="observacion">Descripción de la incidencia<textarea id="nota" maxlength="500"></textarea></label>
+          <button id="recibir">Registrar revisión y recibir vehículo</button>
+        </form>
+        <section class="tarjeta"><h2>Historial de devoluciones</h2><div id="historial"></div></section>
+      </section>
+      <section id="mantenimiento">
+        <h1>Mantenimiento y limpieza</h1>
+        <div id="indicadores" class="cuatro"></div>
+        <form class="tarjeta" id="programar">
+          <h2>Programar mantenimiento general mensual</h2>
+          <div class="campos"><label>Vehículo<select id="unidad"></select></label>
+            <label>Fecha de inicio<input id="desde" type="date" required></label>
+            <label>Fecha de finalización<input id="hasta" type="date" required></label></div>
+          <p id="calendario"></p><button>Programar servicio</button>
+        </form>
+        <section class="tarjeta"><h2>Estado por vehículo</h2><div id="flota"></div></section>
+      </section>
+    </main>
+  </div>
+</body></html>
