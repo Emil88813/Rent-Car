@@ -11,3 +11,14 @@ textarea { min-height: 72px; border: 1px solid var(--borde); border-radius: 8px;
 .registro h3 { margin: 0 0 4px; }
 .registro button { margin: 8px 8px 0 0; }
 button:disabled { opacity: .55; cursor: default; }
+.boton { background: var(--azul); color: white; padding: 10px 18px; border-radius: 8px; }
+#panel .banner, #metricas { margin-top: 18px; }
+output, fieldset { padding: 14px; border: 1px solid var(--borde); border-radius: 8px; }
+output { background: #eef7fc; }
+fieldset { display: grid; gap: 12px; }
+.contenido { min-width: 0; }
+@media print {
+  body, .contenido, main { display: block; background: white; }
+  .sidebar, .barra, main > :not(#finanzas), #finanzas > :not(#comprobante), #comprobante label, #comprobante button { display: none; }
+  #comprobante { box-shadow: none; border: 0; }
+}

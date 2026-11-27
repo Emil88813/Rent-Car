@@ -19,8 +19,10 @@ try {
   const datos = localStorage.getItem(clave);
   if (datos) autos = JSON.parse(datos);
 } catch { porId('avisos').textContent = 'El navegador solo permite trabajar durante esta sesión.'; }
+let clientes=[{id:'C-1',nombre:'María Fernández',nacimiento:'1993-05-14',licencia:'2035-12-31'}], reservas=[];
+try { const previo=JSON.parse(localStorage.getItem('factory-gestion-v2')); if(previo) ({autos,clientes,reservas}=previo); } catch {}
 function guardar(mensaje) {
-  try { localStorage.setItem(clave,JSON.stringify(autos)); }
+  try { localStorage.setItem('factory-gestion-v2',JSON.stringify({autos,clientes,reservas})); }
   catch { mensaje += ' · Disponible solo en esta sesión.'; }
   porId('avisos').textContent = mensaje;
   dibujar();
@@ -38,9 +40,9 @@ function opciones(id,lista) {
 const seleccionado = id => autos.find(a=>a.placa===porId(id).value);
 function salida() {
   const a=seleccionado('alquiler');
-  porId('salida').textContent=a?'Salida: '+a.km.toLocaleString('es-DO')+' km · Tanque 8/8':'Todos los vehículos de esta práctica han sido recibidos.';
+  porId('salida').textContent=a?'Salida: '+a.km.toLocaleString('es-DO')+' km · Tanque '+(a.nivelSalida ?? 8)+'/8':'Todos los vehículos de esta práctica han sido recibidos.';
   porId('km').min=a?.km ?? 0;
-  porId('recibir').disabled=!a;
+  porId('recibir').disabled=!a; mostrarLiquidacion();
 }
 function calendario() {
   const a=seleccionado('unidad');
@@ -57,7 +59,7 @@ function accion(fila,texto,fn) {
 }
 function dibujar() {
   opciones('alquiler',autos.filter(a=>a.alquilado)); opciones('unidad',autos);
-  salida(); calendario();
+  salida(); calendario(); mostrarComercial();
   const indicadores=porId('indicadores'); indicadores.replaceChildren();
   const historial=porId('historial'); historial.replaceChildren();
   const flota=porId('flota'); flota.replaceChildren();
@@ -91,6 +93,7 @@ porId('inspeccion').onsubmit=event=>{
   if(!a?.alquilado || !Number.isInteger(km) || km<a.km) return;
   const nota=resultado.value==='normal'?'':porId('nota').value.trim();
   if(resultado.value!=='normal' && !nota){porId('avisos').textContent='Describe la incidencia.'; return;}
+  if(!cerrarRenta(a)) return;
   a.revisiones.push({fecha:hoy(),km,nivel:porId('combustible').value,resultado:resultado.selectedOptions[0].text,nota});
   a.km=km;a.alquilado=false;a.limpieza=true;a.correctivo=resultado.value==='correctivo';
   event.target.reset(); porId('resultado').onchange(); guardar('Devolución registrada. Se creó la tarea de limpieza.');
@@ -98,17 +101,19 @@ porId('inspeccion').onsubmit=event=>{
 porId('programar').onsubmit=event=>{
   event.preventDefault();
   const a=seleccionado('unidad'), inicio=porId('desde').value, fin=porId('hasta').value;
-  if(a.alquilado || a.mensual || inicio<hoy() || fin<inicio){
-    porId('avisos').textContent='Comprueba que la unidad haya vuelto, que no tenga otro general programado y que el intervalo sea válido.';return;
+  if(a.alquilado || a.mensual || inicio<hoy() || fin<inicio || reservas.some(r=>r.placa===a.placa && r.estado==='Confirmada' && r.inicio<=fin && inicio<r.fin)){
+    porId('avisos').textContent='Comprueba que la unidad haya vuelto, que no tenga otro general programado y que el intervalo sea válido y esté libre de reservas confirmadas.';return;
   }
   a.mensual={inicio,fin};guardar('Servicio mensual programado para '+a.placa+'.');
 };
 function navegar() {
-  const id=location.hash==='#mantenimiento'?'mantenimiento':'devoluciones';
-  for(const zona of ['mantenimiento','devoluciones']) porId(zona).hidden=zona!==id;
+  const zonas=['panel','clientes','reservas','finanzas','entregas','devoluciones','mantenimiento'];
+  const destino=location.hash.slice(1);
+  const id=zonas.includes(destino)?destino:'panel';
+  for(const zona of zonas) porId(zona).hidden=zona!==id;
   for(const enlace of document.querySelectorAll('.sidebar nav a')) enlace.classList.toggle('activo',enlace.hash==='#'+id);
 }
 for(let n=8;n>=0;n--) porId('combustible').add(new Option(n+'/8',n));
 porId('desde').min=hoy();porId('hasta').min=hoy();
-porId('resultado').onchange();dibujar();navegar();
+iniciarComercial();porId('resultado').onchange();dibujar();navegar();
 window.addEventListener('hashchange',navegar);

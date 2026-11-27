@@ -6,14 +6,17 @@
   <title>Operaciones | Rent Car Factory</title>
   <link rel="stylesheet" href="estilos.css">
   <link rel="stylesheet" href="operaciones.css">
+  <script src="comercial.js" defer></script>
   <script src="operaciones.js" defer></script>
 </head>
 <body>
   <aside class="sidebar">
     <a class="marca" href="index.html">Rent Car <em>Factory</em></a>
     <nav aria-label="Menú principal">
-      <a href="index.html">Panel general</a>
-      <a href="#devoluciones">Entregas y devoluciones</a>
+      <a href="#panel">Panel general</a>
+      <a href="#clientes">Clientes</a><a href="#reservas">Reservas</a>
+      <a href="#entregas">Entregas</a><a href="#finanzas">Finanzas</a>
+      <a href="#devoluciones">Devoluciones</a>
       <a href="#mantenimiento">Mantenimiento y limpieza</a>
     </nav>
     <small>Santiago · República Dominicana</small>
@@ -23,6 +26,40 @@
     <main>
       <p class="demo">Práctica local con vehículos de ejemplo</p>
       <div id="avisos" role="status" aria-live="polite"></div>
+      <section id="panel">
+        <div class="fila"><h1>Panel general</h1><a class="boton" href="#reservas">Nueva reserva</a></div>
+        <div class="banner"><h2>Todo listo para un buen viaje</h2><p id="resumenDia"></p></div>
+        <div id="metricas" class="cuatro"></div>
+        <section class="tarjeta"><h2>Estado de la flota</h2><div id="unidadesPanel"></div></section>
+        <section class="tarjeta"><h2>Próximas entregas</h2><div id="agenda"></div></section>
+      </section>
+      <section id="clientes"><h1>Clientes</h1><form class="tarjeta" id="altaCliente">
+        <h2>Registrar conductor</h2><div class="campos">
+        <label>Nombre de ejemplo<input name="nombre" required maxlength="80"></label>
+        <label>Fecha de nacimiento<input name="nacimiento" type="date" required></label>
+        <label>Vencimiento de licencia<input name="licencia" type="date" required></label></div>
+        <button>Registrar cliente</button></form><section class="tarjeta"><h2>Directorio e historial</h2><div id="directorio"></div></section></section>
+      <section id="reservas"><h1>Reservas</h1><form id="altaReserva" class="tarjeta">
+        <h2>Cotizar un alquiler</h2><div class="campos">
+        <label>Cliente<select id="clienteReserva" required></select></label><label>Vehículo<select id="autoReserva" required></select></label>
+        <label>Retiro<input id="retiro" type="date" required></label><label>Devolución<input id="regreso" type="date" required></label>
+        <label>Seguro<select id="seguro"><option value="10">Ampliado · US$10/día</option><option value="0">Sin ampliación</option></select></label>
+        <label>Lugar de entrega<select id="lugar"><option value="15">Aeropuerto STI · US$15</option><option value="0">Sede Santiago · incluida</option></select></label></div>
+        <output id="cotizacion"></output><button>Crear reserva pendiente</button></form>
+        <section class="tarjeta"><h2>Reservas registradas</h2><div id="listaReservas"></div></section></section>
+      <section id="finanzas"><h1>Finanzas</h1><form class="tarjeta" id="cobro">
+        <h2>Registrar cobro recibido</h2><label>Reserva<select id="reservaPago" required></select></label>
+        <p id="cuenta"></p><div class="campos"><label>Pago de alquiler (USD)<input id="importe" required type="number" value="0" min="0" step=".01"></label>
+        <label>Depósito de garantía (USD)<input id="deposito" required type="number" value="0" min="0" step=".01"></label>
+        <label>Método<select id="metodo"><option>Efectivo</option><option>Transferencia</option><option>Tarjeta</option></select></label></div>
+        <button>Registrar cobro</button></form><section class="tarjeta"><h2>Movimientos por reserva</h2><div id="movimientos"></div></section><section class="tarjeta" id="comprobante"><h2>Comprobante de alquiler</h2><label>Reserva <select id="documento"></select></label><div id="desglose"></div><button type="button" id="imprimir">Imprimir comprobante de práctica</button></section></section>
+      <section id="entregas"><h1>Entrega de vehículo</h1><form class="tarjeta" id="despacho">
+        <label>Reserva confirmada<select id="reservaSalida" required></select></label>
+        <label>Kilometraje de salida<input id="kmSalida" type="number" required min="0" step="1"></label>
+        <label>Combustible de salida<select id="nivelSalida"></select></label>
+        <label><span><input id="contrato" type="checkbox" required> Contrato firmado y documentos verificados</span></label>
+        <label><span><input id="acta" type="checkbox" required> Inspección, fotos y accesorios revisados en el acta de salida</span></label>
+        <button>Confirmar entrega</button></form></section>
       <section id="devoluciones">
         <h1>Devoluciones</h1>
         <form id="inspeccion" class="tarjeta">
@@ -39,6 +76,10 @@
             <option value="correctivo">Requiere mantenimiento correctivo</option>
           </select></label>
           <label id="observacion">Descripción de la incidencia<textarea id="nota" maxlength="500"></textarea></label>
+          <fieldset id="liquidacion"><legend>Liquidación de garantía · USD</legend>
+          <label>Cargos finales<input type="number" min="0" step=".01" value="0" id="cargoFinal"></label>
+          <label>Concepto del cargo<input maxlength="150" id="conceptoFinal"></label>
+          <p id="neto"></p><label><span><input type="checkbox" id="liquidado"> Confirmo la liquidación indicada y el movimiento de efectivo correspondiente</span></label></fieldset>
           <button id="recibir">Registrar revisión y recibir vehículo</button>
         </form>
         <section class="tarjeta"><h2>Historial de devoluciones</h2><div id="historial"></div></section>
